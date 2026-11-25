@@ -1,7 +1,7 @@
 class Onyx < Formula
-  desc "Stable remote shell for unreliable networks (QUIC + SSH fallback)"
+  desc "Remote shell that survives network drops (QUIC, SSH bridge, no tmux)"
   homepage "https://useonyx.dev"
-  version "0.3.2"
+  version "0.4.0"
   license "MIT"
 
   # The tap currently ships only macOS Apple Silicon. Linux users should
@@ -9,22 +9,22 @@ class Onyx < Formula
   # bottles land.
   on_macos do
     on_arm do
-      url "https://github.com/shervin9/onyx/releases/download/v0.3.2/onyx-macos-arm64"
+      url "https://github.com/shervin9/onyx/releases/download/v0.4.0/onyx-macos-arm64"
       # Replace with the real sha256 from onyx-sha256sums.txt at release time.
-      sha256 "8b36e3f4a891b20f029bfb30241478d69fa7bcd2faa574fcdc2bf7bbc445ba36"
+      sha256 "825155553bc74dfe10ee3253ec1f55c09b54cec028b542d4051b471aefc4c6d7"
     end
   end
 
   resource "onyx-server-linux-x86_64" do
-    url "https://github.com/shervin9/onyx/releases/download/v0.3.2/onyx-server-linux-x86_64"
+    url "https://github.com/shervin9/onyx/releases/download/v0.4.0/onyx-server-linux-x86_64"
     # Replace with the real sha256 from onyx-sha256sums.txt at release time.
-    sha256 "6ae356454df1751bb75c14293ee6d84d5530a0bfa551e6dd0523b5e04aa5db2e"
+    sha256 "fc6a9c697db7b08bd7a662119dea3c7c41d09e40c8bcd0e68df085a34648366e"
   end
 
   resource "onyx-server-linux-arm64" do
-    url "https://github.com/shervin9/onyx/releases/download/v0.3.2/onyx-server-linux-arm64"
+    url "https://github.com/shervin9/onyx/releases/download/v0.4.0/onyx-server-linux-arm64"
     # Replace with the real sha256 from onyx-sha256sums.txt at release time.
-    sha256 "f4d8fb54e4d4f5dd7af6ab470fe1b78fcb21cf59e6b2b88c1c5175b643550e52"
+    sha256 "8ffcdb7b6c092271458a3c908ea35a2cf0c16bbea6a5e761a4333b54fb2ff750"
   end
 
   def install
@@ -44,8 +44,8 @@ class Onyx < Formula
       companion binaries installed in:
         #{libexec}
 
-      Make sure UDP 7272 is reachable to your remote hosts, or pass
-      `--no-fallback` to disable the SSH transport fallback.
+      QUIC uses UDP 7272. If UDP is blocked, Onyx continues the same session
+      over an SSH bridge through your existing SSH access.
 
       Security model (TOFU + fingerprint pinning) is documented at
       https://github.com/shervin9/onyx/blob/main/SECURITY.md
