@@ -1,5 +1,5 @@
 class Onyx < Formula
-  desc "Remote shell that survives network drops (QUIC, SSH bridge, no tmux)"
+  desc "Stable remote shell for unreliable networks (QUIC + SSH fallback)"
   homepage "https://useonyx.dev"
   version "0.5.0"
   license "MIT"
@@ -44,8 +44,8 @@ class Onyx < Formula
       companion binaries installed in:
         #{libexec}
 
-      QUIC uses UDP 7272. If UDP is blocked, Onyx continues the same session
-      over an SSH bridge through your existing SSH access.
+      Make sure UDP 7272 is reachable to your remote hosts, or pass
+      `--no-fallback` to disable the SSH transport fallback.
 
       Security model (TOFU + fingerprint pinning) is documented at
       https://github.com/shervin9/onyx/blob/main/SECURITY.md
