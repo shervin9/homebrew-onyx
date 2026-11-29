@@ -1,7 +1,7 @@
 class Onyx < Formula
   desc "Stable remote shell for unreliable networks (QUIC + SSH fallback)"
   homepage "https://useonyx.dev"
-  version "0.5.0"
+  version "0.6.0"
   license "MIT"
 
   # The tap currently ships only macOS Apple Silicon. Linux users should
@@ -9,22 +9,22 @@ class Onyx < Formula
   # bottles land.
   on_macos do
     on_arm do
-      url "https://github.com/shervin9/onyx/releases/download/v0.5.0/onyx-macos-arm64"
+      url "https://github.com/shervin9/onyx/releases/download/v0.6.0/onyx-macos-arm64"
       # Replace with the real sha256 from onyx-sha256sums.txt at release time.
-      sha256 "964a08cda66825464cbca91744079eaf808403c41c7fe39e8add3d73aa992264"
+      sha256 "0d66e3e7131109a04f3cd49dca6bf50b1c7cc3280f521e0dc1e3be1e0cb6478e"
     end
   end
 
   resource "onyx-server-linux-x86_64" do
-    url "https://github.com/shervin9/onyx/releases/download/v0.5.0/onyx-server-linux-x86_64"
+    url "https://github.com/shervin9/onyx/releases/download/v0.6.0/onyx-server-linux-x86_64"
     # Replace with the real sha256 from onyx-sha256sums.txt at release time.
-    sha256 "7bfa389e2c16869bcef8b6a393bed732ac132a431f13db84b563621619d59a62"
+    sha256 "b773d2703c627a62b7694f43d3fd306eac90cb404b7875f6ed92ce9f87b210af"
   end
 
   resource "onyx-server-linux-arm64" do
-    url "https://github.com/shervin9/onyx/releases/download/v0.5.0/onyx-server-linux-arm64"
+    url "https://github.com/shervin9/onyx/releases/download/v0.6.0/onyx-server-linux-arm64"
     # Replace with the real sha256 from onyx-sha256sums.txt at release time.
-    sha256 "fcc45452db472eae657c3b97b94505ed8de737e749b31e755726f64678a0ef31"
+    sha256 "727725b19fa5b079e4756ebb4f1f2924481ca778010baf72dafd48a7254fd06f"
   end
 
   def install
